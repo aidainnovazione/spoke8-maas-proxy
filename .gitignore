@@ -1,0 +1,6 @@
+.vscode
+cmd/logs/
+cmd/web/
+**__debug**
+dist
+*.http

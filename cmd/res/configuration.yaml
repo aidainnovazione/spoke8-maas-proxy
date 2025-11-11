@@ -1,0 +1,75 @@
+service:
+  production: false
+  host: ""
+  serverBindAddr: ""
+  port: 8080
+  openMsg: "Maas Proxy Server Started!"
+  staticResourcesPath: "web"
+  enableTLS: ""
+  certPath: ""
+  keyPath: ""
+  useHash: true
+  title: "Maas"
+  skipUrls:
+    - "/api/config"
+    - "/api/health"
+    - "/api/assets"
+  allowedOrigins: ["http://localhost:4200"]
+
+log:
+  level: info # debug, info, warn, error
+  output: file # console, file
+  file:
+    path: "logs/maas-proxy.log"
+    maxSize: 1 # MB
+    maxBackups: 3 # number of backups files
+    maxAge: 7 # days
+    compress: false
+  skipPaths:
+    - "/api/config"
+    - "/api/health"
+
+map:
+  initialState:
+    longitude: 12.4964
+    latitude: 41.9028 # Rome coordinates
+    zoom: 12
+  baseLayer:
+    name: "OpenStreetMap"
+    styleUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+
+authentication:
+  oauth2:
+    enable: true
+    issuer: "https://identity.dev.aida-labs.it"
+    loginUrl: "https://identity.dev.aida-labs.it/login/oauth/authorize"
+    logoutUrl: "https://identity.dev.aida-labs.it/api/logout"
+    jwksUrl: "https://identity.dev.aida-labs.it/.well-known/jwks"
+    clientId: "your-client-id"
+    clientSecret: "your-client-secret"
+    redirectUri: "http://localhost:4200"
+    tokenEndpoint: "https://identity.dev.aida-labs.it/api/login/oauth/access_token"
+    responseType: "code"
+    strictDiscoveryDocumentValidation: false
+    oidc: true
+    scope: "openid profile email"
+    skipIntrospection: false
+    insecureSkipVerify: true
+    skipIssuerValidation: false
+    usernameClaim: "name"
+    showDebugInformation: false
+    organization: 'spoke8'
+    applicationName: 'mobile-app'
+  
+uiSettings:
+  url: "/assets/Federico_II_University_Logo.svg"
+  favicon: "/assets/University_Federico_II_Logo.svg"
+
+clients:
+  trip-manager:
+    url: "http://localhost:9096"
+    pathPrefix: "/trip"
+    authentication: true
+    skipPaths:
+      - "/trip/swagger"
+      - "/trip/api/v1/health"
